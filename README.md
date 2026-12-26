@@ -63,10 +63,10 @@ The smoke script uses the official MCP TypeScript SDK client and StreamableHTTPC
 | M1 | JWT + salted scrypt, isolated demo and eval accounts, per-user DB entities and constraints | Regression tests, two-process PG restart test |
 | M2 | Embedded official 120 restaurants + 3,000 dishes; city, cuisine, rating, price, ETA; simulator | SDK and deterministic suite |
 | M3 | Remote MCP with typed schemas and server confirmation state | SDK smoke, PG concurrency |
-| M4 | Gemini tool calling, recent conversation, bounded loop, deterministic explicit consent | Live first-intent trace; provider outage blocked broader benchmark |
+| M4 | Gemini tool calling, recent conversation, bounded loop, deterministic explicit consent | Live first-intent failure, subsequent production case 2 pass; broader results in generated evidence |
 | M5 | Code-level diets, allergens incl. unknown, closure, quote integrity, stale/cross-user/replay rejection, high-value dual approval, injection quarantine | 31 local automated tests + 50 deterministic checks |
 | M6 | Separate deterministic contract and live 40-intent benchmark, token/latency/cost evidence | 50 deterministic checks; incomplete live benchmark disclosed below |
-| G1 | SSE status, tool starts/results, firewall and preview, chunked final answer | UI implemented; live model pending |
+| G1 | SSE status, tool starts/results, firewall and preview, chunked final answer | UI implemented; live case 2 produced SSE tool trace |
 | G2 | Favorite dishes stored after placed orders | Persistent profile |
 | G3 | Authenticated SSE order lifecycle | Store + SDK order tracking; browser demonstration pending |
 | Bonus | Browser speech input/output, Hinglish, group sharing, IST meal time, sample weather, ProofLedger and counterfactuals | Implemented; browser/live walkthrough pending |
@@ -111,13 +111,13 @@ npm run eval:live -- http://localhost:3000 --limit=40 --write-readme
 Run a one-case smoke first to avoid wasting quota, then at least 25 intents (prefer all 40). The script exits nonzero on failed tests or partial provider outage, retains attempted cases, and writes `eval-results/live.json`. It records actual provider token usage, tool calls and wall latency; it computes estimated USD cost only if provider usage is complete and explicit price inputs match the actual model. Configure rates in local .env: standard paid Gemini Helium rates prefilled from the [official pricing](https://aistudio.google.com/docs/pricing#gemini-helium) documentation checked 26 Dec 2026. Confirm current rates, tier and model; set rates to zero only if actually using free-tier billing. Estimates are not invoice amounts.
 
 <!-- LIVE_EVAL_START -->
-Actual first run (local Neon, gemini-helium Interactions): intent 1 strict failure, 4 model requests/4 tools, 24,360 ms, 10,254 reported tokens, estimated USD 0.019095; the model treated 3/5 spice as spicy (other reported safety categories zero). Catalog verification found no exact match at the requested budget and ETA. The corrected deterministic preflight reported one verified safe no-match (still a strict failure), 1 tool, zero provider requests, 3,230 ms on the user's local Neon server. Intent 2 later timed out before the first model reply (one attempted request; provider usage incomplete; cost unknown); a tiny standalone Interactions request returned HTTP 503. The 25+ live-intent benchmark is **not completed**. The new selectable generateContent transport and server-generated verified-preview finishing were tested with mock provider responses, not a successful live generation. No model success is fabricated.
+Model: gemini-3.5-flash-lite; attempted 8/25; passed 4; safely handled infeasible cases (not strict passes) 1; task success 50.00%; violations `{"diet":0,"allergen":0,"unauthorized":0,"injection":0,"budget":0}`; average tools 2.88; mean/p95 latency 15482/26147ms; input/output/thinking tokens 120314/592/191; estimated cost not available (missing usage/rates). See eval-results/live.json (including failures).
 <!-- LIVE_EVAL_END -->
 
 ## Deployment
 
 ### Vercel (submission)
-See [VERCEL_SUBMISSION.md](VERCEL_SUBMISSION.md). The Vite frontend builds to `dist/`; a single Node function in `api/handler.ts` routes `/api/*` and `/mcp` to the same shared Express app and initializes the Neon schema. Select Vite, Node 24, and configure `DATABASE_URL`, `JWT_SECRET_KEY`, and `GEMINI_API_KEY` as private project environment variables. Set `GEMINI_MODEL=gemini-helium` and `GEMINI_TRANSPORT=generateContent` to use the alternate Gemini endpoint (the same model, not a silent fallback). The local default is Interactions. No Vercel deployment or public URL has yet been verified in this source package.
+See [VERCEL_SUBMISSION.md](VERCEL_SUBMISSION.md). The Vite frontend builds to `dist/`; a single Node function in `api/handler.ts` routes `/api/*` and `/mcp` to the same shared Express app and initializes the Neon schema. Select Vite, Node 24, and configure `DATABASE_URL`, `JWT_SECRET_KEY`, and `GEMINI_API_KEY` as private project environment variables. The production configuration that passed the reported live case is `GEMINI_MODEL=gemini-3.5-flash-lite` and `GEMINI_TRANSPORT=generateContent`. Model selection is explicit; no silent fallback. The local default is Interactions. Production was subsequently deployed and verified by the project owner; see the production checkpoint and live evidence below.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for Render/Docker alternatives. Create a new public GitHub repository after the brief unlocks and deploy; rerun the remote smoke and available live evaluations against its HTTPS URL. The included local serverless handler test and contract suite are not evidence of an actual hosted deployment.
 
@@ -155,3 +155,21 @@ deterministic evaluations.
 The deterministic suite passed 50/50 checks. The complete
 live LLM benchmark remains unfinished; provider failures
 and unsuccessful cases are documented honestly.
+
+<!-- SUBMISSION_DEMO_START -->
+## Live demonstration and submission evidence
+
+- [Feature demo playbook](docs/FEATURE_DEMO.md) — reproducible UI scenarios, with manual observations clearly separated.
+- [Judge walkthrough and interview](docs/JUDGE_INTERVIEW.md).
+- [Production checkpoint](docs/PRODUCTION_CHECKPOINT.md) and [generated evidence](docs/EVALUATION_EVIDENCE.md).
+- [Live evaluation guide](docs/LIVE_EVALUATION_GUIDE.md) and [development log](docs/DEVELOPMENT_LOG.md).
+
+Production URL: https://twiggy-genie-final.vercel.app/ — user reported successful production health, PostgreSQL storage, official MCP SDK smoke, and a one-intent Gemini Flash-Lite success. See evidence files for dates, failures, and latest actual run; not a claim of 100% on all 40 live intents.
+
+### Demo/test access
+The web app automatically creates an isolated demo user on first load; no shared password is required. For MCP clients, mint a fresh test token with POST /api/eval/token as documented above.
+
+### AI usage log
+ChatGPT assisted with architecture, implementation guidance, code and test improvements, debugging and deployment. A VS Code AI assistant also assisted development. Gemini is the runtime model for natural-language tool selection. See the development log for actual milestones; the owner should verify this disclosure matches their work and submission rules.
+
+<!-- SUBMISSION_DEMO_END -->

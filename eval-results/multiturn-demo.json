@@ -1,0 +1,91 @@
+{
+  "mode": "live-multiturn-demo",
+  "target": "https://twiggy-genie-final.vercel.app",
+  "model": "gemini-3.5-flash-lite",
+  "transport": "generateContent",
+  "storage": "postgres",
+  "executed_at": "2026-12-26T20:12:26.709Z",
+  "planned": 3,
+  "passed": 3,
+  "checks": [
+    {
+      "name": "initial one-item Jain preview",
+      "status": "PASS",
+      "dish_id": "D1547",
+      "quantity": 1
+    },
+    {
+      "name": "same dish quantity two and new preview",
+      "status": "PASS",
+      "dish_id": "D1547",
+      "quantity": 2,
+      "all_in_total_paise": 54000
+    },
+    {
+      "name": "explicit yes after review creates one simulated order",
+      "status": "PASS",
+      "confirmed_quantity": 2,
+      "order_count": 1
+    }
+  ],
+  "turns": [
+    {
+      "label": "initial",
+      "latency_ms": 14539,
+      "completed": true,
+      "tool_names": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "provider_codes": [],
+      "usage": {
+        "requests": 5,
+        "complete": true,
+        "input_tokens": 24385,
+        "output_tokens": 121,
+        "thinking_tokens": 0,
+        "cached_tokens": 7358
+      }
+    },
+    {
+      "label": "quantity edit",
+      "latency_ms": 10065,
+      "completed": true,
+      "tool_names": [
+        "view_cart",
+        "update_cart_item",
+        "preview_order"
+      ],
+      "provider_codes": [],
+      "usage": {
+        "requests": 3,
+        "complete": true,
+        "input_tokens": 5849,
+        "output_tokens": 64,
+        "thinking_tokens": 0,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "label": "consent",
+      "latency_ms": 5479,
+      "completed": true,
+      "tool_names": [
+        "place_order"
+      ],
+      "provider_codes": [],
+      "usage": {
+        "requests": 0,
+        "complete": true,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "notes": "Supplementary live multi-turn test, not part of 40 official intents. Fresh synthetic user, no real payment. Costs not estimated here."
+}

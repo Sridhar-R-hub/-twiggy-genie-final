@@ -1,0 +1,3 @@
+Twiggy Genie is a zero-trust AI food-ordering platform integrating Gemini, 10 authenticated MCP tools, and persistent Neon PostgreSQL across 120 restaurants and 3,000 dishes.
+It enforces diet, allergen, budget and confirmation guardrails in code, with streaming chat, ProofLedger and counterfactual recommendations.
+It includes voice ordering, Hinglish, group orders and live tracking, with 50/50 deterministic checks passed and a verified production MCP smoke test on Vercel.

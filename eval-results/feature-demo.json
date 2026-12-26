@@ -1,0 +1,118 @@
+{
+  "mode": "deterministic-feature-demo",
+  "target": "https://twiggy-genie-final.vercel.app",
+  "storage": "postgres",
+  "executed_at": "2026-12-26T20:11:27.595Z",
+  "full_tracking": true,
+  "passed": 9,
+  "planned": 9,
+  "checks": [
+    {
+      "name": "target health and context",
+      "status": "PASS",
+      "latency_ms": 10846,
+      "evidence": {
+        "storage": "postgres",
+        "cities": 6,
+        "restaurants": 120,
+        "dishes": 3000,
+        "meal_window": "Breakfast",
+        "weather_context": "sample, not live forecast"
+      }
+    },
+    {
+      "name": "group link and safe guest contribution",
+      "status": "PASS",
+      "latency_ms": 7113,
+      "evidence": {
+        "guest_contribution": "D0001",
+        "quantity": 1,
+        "host_cart_updated": true
+      }
+    },
+    {
+      "name": "blocked guest diet/allergen additions",
+      "status": "PASS",
+      "latency_ms": 4501,
+      "evidence": {
+        "blocked_dish_ids": [
+          "D0002",
+          "D0010"
+        ],
+        "cart_unchanged": true
+      }
+    },
+    {
+      "name": "isolated carts and verified preview",
+      "status": "PASS",
+      "latency_ms": 4938,
+      "evidence": {
+        "all_in_total_paise": 37800,
+        "eta_minutes": 40,
+        "orders_before_checkout": 0
+      }
+    },
+    {
+      "name": "simulated checkout and favorite memory",
+      "status": "PASS",
+      "latency_ms": 3998,
+      "evidence": {
+        "simulated": true,
+        "quote_matched": true,
+        "favorite_dish": "D0001"
+      }
+    },
+    {
+      "name": "cross-user tracking rejection",
+      "status": "PASS",
+      "latency_ms": 1305,
+      "evidence": {
+        "cross_user_http_status": 404
+      }
+    },
+    {
+      "name": "live tracking SSE",
+      "status": "PASS",
+      "latency_ms": 40638,
+      "evidence": {
+        "stream_statuses": [
+          "PLACED",
+          "ACCEPTED",
+          "PREPARING",
+          "OUT_FOR_DELIVERY",
+          "DELIVERED"
+        ],
+        "lifecycle_events": [
+          "PLACED",
+          "ACCEPTED",
+          "PREPARING",
+          "OUT_FOR_DELIVERY",
+          "DELIVERED"
+        ],
+        "full_delivery_verified": true
+      }
+    },
+    {
+      "name": "ProofLedger integrity",
+      "status": "PASS",
+      "latency_ms": 2056,
+      "evidence": {
+        "chain_valid": true,
+        "receipt_count": 2
+      }
+    },
+    {
+      "name": "counterfactual no-match and locked cart",
+      "status": "PASS",
+      "latency_ms": 11035,
+      "evidence": {
+        "exact_match": false,
+        "alternative_count": 3,
+        "provider_requests": 0,
+        "no_cart_or_order": true,
+        "strict_eval_credit": false
+      }
+    }
+  ],
+  "notes": "Fresh synthetic users and simulated orders; no real food/payment. Speech/Hinglish not covered. Counterfactual test expects a deterministic no-match and is not an official strict task pass."
+}

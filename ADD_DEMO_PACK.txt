@@ -1,0 +1,18 @@
+Twiggy Genie — additive demo and evidence pack
+
+Extract the ZIP so its docs/ and scripts/ folders merge at:
+D:\Projects\twiggy-genie-upgraded
+
+Do NOT replace any existing project files if Windows unexpectedly asks.
+This pack contains new docs and scripts, no app source replacements, no package.json change, no credentials and no fake evaluation reports.
+
+CMD from project root:
+  node scripts/demo-features.mjs https://twiggy-genie-final.vercel.app --run --full-tracking
+  node scripts/demo-agent-multiturn.mjs https://twiggy-genie-final.vercel.app --run
+  npm run eval:live -- https://twiggy-genie-final.vercel.app --limit=25 --write-readme
+  node scripts/build-submission-evidence.mjs --update-readme
+
+First command is designed to demonstrate deterministic features with no model usage; it creates only fresh synthetic users and simulated orders. Second and third use actual Gemini quota, so run only if quota/deadline allows. Preserve any existing eval-results/live.json before rerunning. Nonzero exit does not mean the application is down; read the generated report. The evidence builder works even when only partial results exist. It updates README only on the specified flag. Check docs/LIVE_EVALUATION_GUIDE.md for model pricing and staging commands.
+
+Read docs/FEATURE_DEMO.md, docs/JUDGE_INTERVIEW.md and docs/SUBMISSION_DESCRIPTION.txt.
+No mock or generated live PASS is supplied. The production checkpoint transcribes the user's real terminal summary. Actual new demo and live benchmark results must be generated on the deployed app.
