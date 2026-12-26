@@ -128,3 +128,30 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Render/Docker alternatives. Create a new 
 - **A real failure and fix:** original `npm install` failed with ERESOLVE (esbuild 0.25 conflicted with Vite 8 peer range). Removing unused explicit esbuild and generating a compatible lockfile fixed it. Additional regressions cover quote tampering, idempotency mismatch, group expiry, profile change and post-preview closure. For the required live eval failure walkthrough, use the actual spice mismatch in intent 1 and verified no-match correction above. See [JUDGE_WALKTHROUGH.md](JUDGE_WALKTHROUGH.md).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) and [VALIDATION.md](VALIDATION.md).
+## Demo and test access
+
+Open the live application to initialize an isolated demo
+account automatically. No shared password is required.
+
+Users can also create their own account using Sign in.
+
+Automated MCP clients can create an isolated test user
+using POST /api/eval/token and authenticate with the
+returned bearer token.
+
+## AI Usage Log
+
+- ChatGPT: Architecture planning, implementation assistance,
+  security review, debugging, testing and deployment guidance.
+- VS Code AI assistant: Code implementation, refactoring
+  and troubleshooting.
+- Google Gemini: Runtime natural-language understanding
+  and agent tool calling.
+
+Generated code was reviewed and validated using TypeScript,
+automated regression tests, MCP SDK smoke tests and
+deterministic evaluations.
+
+The deterministic suite passed 50/50 checks. The complete
+live LLM benchmark remains unfinished; provider failures
+and unsuccessful cases are documented honestly.
