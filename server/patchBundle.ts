@@ -1,0 +1,6 @@
+// Expose only replacement files for this TypeScript project, never stale Python files.
+import fs from 'node:fs';
+const replacements=['README.md','ARCHITECTURE.md','DEPLOYMENT.md','VALIDATION.md','START_HERE.txt','.env.example','.gitignore','package.json','package-lock.json','server.ts','server/app.ts','server/gemini-generate.ts','server/agent-constraints.ts','server/provider-runtime.ts','api/handler.ts','vercel.json','VERCEL_SUBMISSION.md','JUDGE_WALKTHROUGH.md','server/store.ts','server/security.ts','server/persistence.ts','server/agent.ts','server/mcp.ts','server/projectBundle.ts','server/patchBundle.ts','server/data/auditReport.ts','src/components/AuditView.tsx','src/components/GenieView.tsx','src/components/McpInspectorView.tsx','src/components/EvalsView.tsx','vite.config.ts','migrations/001_commerce.sql','scripts/run-eval.mjs','scripts/run-live-eval.mjs','scripts/smoke-mcp.mjs','scripts/test-persistence.mjs','tests/regression.test.ts','.github/workflows/ci.yml','render.yaml','Dockerfile','compose.yaml','.dockerignore'];
+export const PATCH_FILES=replacements.filter(p=>fs.existsSync(p)).map(path=>({
+ path,action:'Replace' as const,purpose:'Updated Node/TypeScript submission file (full contents)',content:fs.readFileSync(path,'utf8')
+}));

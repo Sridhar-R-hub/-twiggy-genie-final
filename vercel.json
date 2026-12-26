@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/handler.ts": {
+      "maxDuration": 180,
+      "includeFiles": "{server/**,migrations/**,src/**,scripts/**,tests/**,api/**,*.md,*.json,*.ts,*.txt,.env.example,.gitignore,.github/**,Dockerfile,compose.yaml,render.yaml}",
+      "excludeFiles": "{node_modules/.cache/**,dist/**,.venv/**}"
+    }
+  },
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/mcp/?$", "dest": "/api/handler?__twiggy_path=/mcp" },
+    { "src": "/api/(.*)", "dest": "/api/handler?__twiggy_path=/api/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

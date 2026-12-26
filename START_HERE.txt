@@ -1,0 +1,34 @@
+TWIGGY GENIE — ONE-SHOT UPGRADED SUBMISSION
+==========================================
+This is the complete Node.js / Express / React / TypeScript project.
+Extract into a NEW folder; do not overwrite the earlier Python project.
+
+Windows Command Prompt:
+  cd /d D:\Projects\twiggy-genie-upgraded
+  node -v
+  npm -v
+  npm ci
+  copy .env.example .env
+  node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+  notepad .env
+
+Paste the generated random JWT secret into JWT_SECRET_KEY, your own Neon PostgreSQL
+connection string into DATABASE_URL, and your own Gemini key into GEMINI_API_KEY.
+Do NOT share .env or commit it. Use the model that is available to your key.
+Without DATABASE_URL local development is explicitly memory-only.
+Production refuses to start without PostgreSQL and a strong JWT secret.
+
+  npm run lint
+  npm test
+  npm run build
+  npm run dev
+
+Open http://localhost:3000. In another terminal (same folder):
+  npm run smoke
+  npm run eval
+  npm run eval:live -- http://localhost:3000 --limit=40 --write-readme
+
+The live run requires Gemini access and may use quota. See README.md and
+DEPLOYMENT.md for exact launch, pricing, repository and public hosting steps.
+See VALIDATION.md for verified results and limitations. Do not claim model
+evaluation results or deployment until you actually complete them.

@@ -1,0 +1,6 @@
+{
+  "name": "Twiggy Genie",
+  "description": "Zero-trust MCP food commerce platform with deterministic dietary/allergen guardrails, prompt-injection firewall, counterfactual meal solver, SHA-256 proof receipts, streaming Gemini agent, live order simulation, and judge audit workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
