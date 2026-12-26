@@ -19,9 +19,10 @@ A single-case run is diagnostic; it is not a 25+ intent benchmark. A safe no-mat
 | [live-case-2-helium-vercel.json](../eval-results/live-case-2-helium-vercel.json) | gemini-helium | https://twiggy-genie-final.vercel.app | 1/1 | 0 | 0 | 0/0/0/0/0 | 41209 / 41209 | no | 0 | unknown |
 | [live-case-2.json](../eval-results/live-case-2.json) | gemini-3.5-flash-lite | https://twiggy-genie-final.vercel.app | 1/1 | 1 | 0 | 0/0/0/0/0 | 25063 / 25063 | yes | 0 | unknown |
 | [live-first-attempt.json](../eval-results/live-first-attempt.json) | gemini-helium | http://localhost:3000 | 1/1 | 0 | — | 0/0/0/0/0 | 24360 / 24360 | unknown | — | $0.019095 |
-| [live.json](../eval-results/live.json) | gemini-3.5-flash-lite | https://twiggy-genie-final.vercel.app | 8/25 | 4 | 1 | 0/0/0/0/0 | 15481.875 / 26147 | no | 0 | unknown |
+| [live-partial-8.json](../eval-results/live-partial-8.json) | gemini-3.5-flash-lite | https://twiggy-genie-final.vercel.app | 8/25 | 4 | 1 | 0/0/0/0/0 | 15481.875 / 26147 | no | 0 | unknown |
+| [live.json](../eval-results/live.json) | gemini-3.5-flash-lite | https://twiggy-genie-final.vercel.app | 18/25 | 6 | 1 | 0/0/0/0/0 | 20020.222222222223 / 41379 | no | 0 | unknown |
 
-**Coverage:** a 25+ distinct-intent aggregate report has not been established by the current saved files (observed distinct IDs: 8).
+**Coverage:** a 25+ distinct-intent aggregate report has not been established by the current saved files (observed distinct IDs: 18).
 
 ## Supplementary demonstrations
 
@@ -61,5 +62,6 @@ See [PRODUCTION_CHECKPOINT.md](PRODUCTION_CHECKPOINT.md) for user-reported produ
 - `live-case-2-helium-vercel.json`: `fbd3c627ccd7e26d7b44242645fc48019059058fb64d224e0dc1c896df0aaa93`
 - `live-case-2.json`: `72d40bf2222d8fd0c507d7d9f73cfa6379c9563e96fb4fea712618ff887ba7c4`
 - `live-first-attempt.json`: `6b18353101926d8438f7462872c6dd0d58cb1b902bab6fcc90d69b9134e6c1e0`
-- `live.json`: `cf66e1e6b35fbcc34699e17ff2c389c093c52d6557bb2744828cda5e2837fd7a`
+- `live-partial-8.json`: `cf66e1e6b35fbcc34699e17ff2c389c093c52d6557bb2744828cda5e2837fd7a`
+- `live.json`: `395f7ccf1e9a000de24b5ac8de11d96269b6ac7735e3d694d11207501fa83d7b`
 - `multiturn-demo.json`: `471199d15f430d69a7be5b0ac216f67c9aba8ce05faf0c059125ebd62a50e3af`

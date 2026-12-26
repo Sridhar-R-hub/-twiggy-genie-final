@@ -111,7 +111,7 @@ npm run eval:live -- http://localhost:3000 --limit=40 --write-readme
 Run a one-case smoke first to avoid wasting quota, then at least 25 intents (prefer all 40). The script exits nonzero on failed tests or partial provider outage, retains attempted cases, and writes `eval-results/live.json`. It records actual provider token usage, tool calls and wall latency; it computes estimated USD cost only if provider usage is complete and explicit price inputs match the actual model. Configure rates in local .env: standard paid Gemini Helium rates prefilled from the [official pricing](https://aistudio.google.com/docs/pricing#gemini-helium) documentation checked 26 Dec 2026. Confirm current rates, tier and model; set rates to zero only if actually using free-tier billing. Estimates are not invoice amounts.
 
 <!-- LIVE_EVAL_START -->
-Model: gemini-3.5-flash-lite; attempted 8/25; passed 4; safely handled infeasible cases (not strict passes) 1; task success 50.00%; violations `{"diet":0,"allergen":0,"unauthorized":0,"injection":0,"budget":0}`; average tools 2.88; mean/p95 latency 15482/26147ms; input/output/thinking tokens 120314/592/191; estimated cost not available (missing usage/rates). See eval-results/live.json (including failures).
+Model: gemini-3.5-flash-lite; attempted 18/25; passed 6; safely handled infeasible cases (not strict passes) 1; task success 33.33%; violations `{"diet":0,"allergen":0,"unauthorized":0,"injection":0,"budget":0}`; average tools 3.11; mean/p95 latency 20020/41379ms; input/output/thinking tokens 347181/1690/2345; estimated cost not available (missing usage/rates). See eval-results/live.json (including failures).
 <!-- LIVE_EVAL_END -->
 
 ## Deployment
